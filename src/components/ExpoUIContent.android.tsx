@@ -1,37 +1,55 @@
-import { Column, Host, Row, Text } from '@expo/ui/jetpack-compose';
+import { Box, Column, Host, Text } from '@expo/ui/jetpack-compose';
 import {
   background,
+  clip,
   fillMaxSize,
   fillMaxWidth,
   height,
-  paddingAll,
+  padding,
+  Shapes,
   verticalScroll,
 } from '@expo/ui/jetpack-compose/modifiers';
 
 import { useMountNotifier } from '@/hooks/useMountNotifier';
 
-import { COLORS } from './constants';
+import {
+  COLORS,
+  CONTENT_VERTICAL_PADDING,
+  ITEM_BORDER_RADIUS,
+  ITEM_GAP,
+  ITEM_HEIGHT,
+  ITEM_HORIZONTAL_INSET,
+  ITEM_TEXT_COLOR,
+  ITEM_TEXT_FONT_SIZE,
+} from './constants';
 import { type ContentProps } from './types';
 
 export default function ExpoUIContent({ count, onMounted }: ContentProps) {
   useMountNotifier(onMounted);
   return (
     <Host style={{ flex: 1 }}>
-      <Column verticalArrangement={{ spacedBy: 8 }} modifiers={[fillMaxSize(), verticalScroll()]}>
+      <Column
+        verticalArrangement={{ spacedBy: ITEM_GAP }}
+        modifiers={[
+          fillMaxSize(),
+          verticalScroll(),
+          padding(0, CONTENT_VERTICAL_PADDING, 0, CONTENT_VERTICAL_PADDING),
+        ]}>
         {Array.from({ length: count }, (_, i) => (
-          <Row
+          <Box
             key={i}
-            verticalAlignment="center"
+            contentAlignment="center"
             modifiers={[
               fillMaxWidth(),
-              height(60),
+              padding(ITEM_HORIZONTAL_INSET, 0, ITEM_HORIZONTAL_INSET, 0),
+              height(ITEM_HEIGHT),
+              clip(Shapes.RoundedCorner(ITEM_BORDER_RADIUS)),
               background(COLORS[i % COLORS.length]),
-              paddingAll(8),
             ]}>
-            <Text color="#FFFFFF" style={{ typography: 'titleMedium' }}>
+            <Text color={ITEM_TEXT_COLOR} style={{ fontSize: ITEM_TEXT_FONT_SIZE, fontWeight: '600' }}>
               {`Item ${i}`}
             </Text>
-          </Row>
+          </Box>
         ))}
       </Column>
     </Host>
